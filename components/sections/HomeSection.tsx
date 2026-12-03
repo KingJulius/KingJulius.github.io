@@ -111,7 +111,7 @@ const fadeLeft: Variants = {
 };
 
 const stats = [
-  { value: 5, suffix: '+', label: 'Years Exp.' },
+  { value: 6, suffix: '+', label: 'Years Exp.' },
   { value: 7, suffix: '+', label: 'Companies' },
   { value: 10, suffix: '+', label: 'Technologies' },
 ];
