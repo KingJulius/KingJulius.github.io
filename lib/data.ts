@@ -69,9 +69,10 @@ export const experiences: Experience[] = [
     period: "Jul 2025 – Present",
     location: "California, USA",
     description: [
-      "Built and scaled CRUD applications, dashboards, and tracking systems used by several teams, reducing manual workflow time and improving cross-functional operational efficiency.",
-      "Developed a testing automation pipeline that asynchronously generates test cases on a daily basis, increasing test coverage across critical workflows, reducing manual QA efforts, and accelerating release cycles.",
-      "Shipped a project intelligence system leveraging an AI agent to aggregate information from several internal workstream data channels into insights, reducing manual data extraction and improving cross‑team visibility."
+      "Led the architecture and build of an AI-powered software development platform where engineers and AI agents work in one shared workspace to take a project from idea to launch, designing the workflow that drafts functional specs from business requirements and coordinates code and test generation across 3 teams.",
+      "Developed an LLM-driven pipeline that automatically sets up testing infrastructure and generates unit and end-to-end tests for low-coverage code across the team's projects, closing coverage gaps without hand-written tests.",
+      "Shipped an AI agent system that synthesizes updates from 5+ internal workstream channels into weekly status reports and blocker alerts for leadership, replacing manual check-ins.",
+      "Built and scaled full-stack applications, dashboards and data pipelines for project tracking and reporting that became the source of truth for 50+ users across 5 teams, replacing manual tracking workflows.",
     ],
     tech: ["React", "TypeScript", "Python", "JavaScript", "PHP", "Hack"],
   },
