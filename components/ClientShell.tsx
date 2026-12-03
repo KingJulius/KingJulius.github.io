@@ -1,17 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { StarBackground } from '@/components/ui/StarBackground';
 import { ShootingStars } from '@/components/ui/ShootingStars';
 import { Navbar } from '@/components/Navbar';
+import { useHydrated } from '@/lib/useHydrated';
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
   // Compute on the client only — server TZ may give a different year on
   // New Year's Eve, which would cause a hydration mismatch in the footer.
-  const [year, setYear] = useState<number | null>(null);
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const hydrated = useHydrated();
+  const year = hydrated ? new Date().getFullYear() : null;
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-blue-100 via-sky-100 to-indigo-200 dark:from-[#0f0f1a] dark:via-[#0a0a12] dark:to-[#0d0d1f] overflow-hidden">
       {/* Light-mode animated gradient mesh orbs */}

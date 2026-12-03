@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useHydrated } from '@/lib/useHydrated';
 
 interface Star {
   x: number;
@@ -11,23 +12,33 @@ interface Star {
   animationDuration: string;
 }
 
-export function StarBackground() {
-  const [stars, setStars] = useState<Star[]>([]);
+function generateStars(): Star[] {
+  return Array.from({ length: 150 }, () => ({
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: Math.random() * 2 + 0.5,
+    opacity: Math.random() * 0.7 + 0.1,
+    animationDelay: `${Math.random() * 4}s`,
+    animationDuration: `${Math.random() * 3 + 2}s`,
+  }));
+}
 
-  useEffect(() => {
-    const generated: Star[] = Array.from({ length: 150 }, () => ({
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 2 + 0.5,
-      opacity: Math.random() * 0.7 + 0.1,
-      animationDelay: `${Math.random() * 4}s`,
-      animationDuration: `${Math.random() * 3 + 2}s`,
-    }));
-    setStars(generated);
-  }, []);
+export function StarBackground() {
+  // Star positions are random, so only render them once hydrated.
+  const hydrated = useHydrated();
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      {hydrated && <Stars />}
+    </div>
+  );
+}
+
+function Stars() {
+  const [stars] = useState(generateStars);
+
+  return (
+    <>
       {stars.map((star, i) => (
         <div
           key={i}
@@ -43,6 +54,6 @@ export function StarBackground() {
           }}
         />
       ))}
-    </div>
+    </>
   );
 }
